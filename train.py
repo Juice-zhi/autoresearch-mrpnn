@@ -331,19 +331,19 @@ class FinalFusion(nn.Module):
         self.se_final2 = nn.Linear(16, 6, bias=False)
 
         self.fc1 = LinearReLU(128, 128)
-        self.fc2 = LinearReLU(128, 64)
-        self.fc3 = LinearReLU(64, 32)
-        self.fc4 = LinearReLU(32, 16)
+        self.fc2 = LinearReLU(128, 128)
+        self.fc3 = LinearReLU(128, 32)
+        self.fc4 = LinearReLU(32, 32)
 
-        # 6 ResBlocks (each = 2 x LinearReLU(16,16) + skip)
+        # 6 ResBlocks (each = 2 x LinearReLU(32,32) + skip)
         self.res_blocks = nn.ModuleList()
         for _ in range(6):
             self.res_blocks.append(nn.ModuleList([
-                LinearReLU(16, 16),
-                LinearReLU(16, 16),
+                LinearReLU(32, 32),
+                LinearReLU(32, 32),
             ]))
 
-        self.output_layer = nn.Linear(16, 1)
+        self.output_layer = nn.Linear(32, 1)
 
     def forward(self, comb_features, di_features, avg_pool, sc_base, g, gamma):
         batch_size = comb_features.shape[0]
