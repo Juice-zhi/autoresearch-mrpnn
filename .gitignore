@@ -21,3 +21,11 @@ dev/
 
 # Results file
 results.tsv
+
+# Training data (binary files)
+data/
+*.bytes
+*.pth
+
+# Log files
+run.log
