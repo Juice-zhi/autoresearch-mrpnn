@@ -29,8 +29,8 @@ from prepare import (
 # ---------------------------------------------------------------------------
 
 BATCH_SIZE = 512
-LEARNING_RATE = 1e-3
-WEIGHT_DECAY = 1e-5
+LEARNING_RATE = 3e-3
+WEIGHT_DECAY = 1e-4
 LR_SCHEDULE = "cosine"       # "cosine", "step", "constant"
 WARMUP_FRACTION = 0.05       # fraction of training for LR warmup
 G = DEFAULT_G                # scattering anisotropy
@@ -501,7 +501,7 @@ def main():
     print(f"Model params: {num_params:,} ({num_params/1000:.1f}K)")
 
     # Optimizer
-    optimizer = optim.Adam(model.parameters(), lr=LEARNING_RATE, weight_decay=WEIGHT_DECAY)
+    optimizer = optim.AdamW(model.parameters(), lr=LEARNING_RATE, weight_decay=WEIGHT_DECAY)
 
     # Physics params
     scatterrate = torch.tensor(SCATTERRATE, device=device, dtype=torch.float32).unsqueeze(0)
